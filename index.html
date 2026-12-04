@@ -450,11 +450,12 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
 
 <section id="design" class="wrap reveal">
   <div class="kicker">07 · Design</div>
-  <h2>Design, video &amp; 3D</h2>
+  <h2>Design, photography, video &amp; 3D</h2>
   <p class="sub">I design event poster boards, posters, social media graphics, logos, photo edits, videos, motion graphics, 3D scenes and game worlds for the Faculty of Science, PAA.UP, student societies and my own projects.</p>
   <div class="cgrid" style="margin-bottom:22px">
     <div class="panel"><h3>Adobe Photoshop</h3><p>Photo manipulation, compositing, event posters and social media posts.</p></div>
     <div class="panel"><h3>Adobe Illustrator</h3><p>Logos, vector illustrations, branding and print-ready layouts.</p></div>
+    <div class="panel"><h3>Photography</h3><p>Event and portrait photography: composition, lighting and camera settings, from shoot to final edit.</p></div>
     <div class="panel"><h3>Adobe Lightroom</h3><p>Photo editing and colour grading for event and project photos.</p></div>
     <div class="panel"><h3>Premiere Pro &amp; After Effects</h3><p>Video editing, motion graphics, titles and visual effects.</p></div>
     <div class="panel"><h3>Blender</h3><p>3D modelling, lighting and rendering for scenes and product visuals.</p></div>
@@ -603,7 +604,7 @@ btn.onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':match
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // typed roles
-const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic, video & 3D designer','IoT & automation builder','Radio, LoRa & satellite enthusiast','AI from scratch learner','Science communicator','Junior Treasurer · Vibhava 2026'];
+const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic, video & 3D designer','Photographer','IoT & automation builder','Radio, LoRa & satellite enthusiast','AI from scratch learner','Science communicator','Junior Treasurer · Vibhava 2026'];
 const el=document.getElementById('typed');let ri=0,ci=0,del=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){const w=roles[ri];if(reduce){el.textContent=roles.join(' · ');return}
