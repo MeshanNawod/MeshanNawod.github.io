@@ -651,7 +651,7 @@ document.querySelectorAll('#gallery button, .gallery-set button, .zoomable').for
 
 // design gallery: assets/img/design/design-N.jpg with captions
 (()=>{const g=document.getElementById('dgallery');
-  const caps=["Equinox '25 Astro Night sponsor poster · Rotaract UoP & FASE","Vibhava 87th General Convocation thank-you poster","Chess practice flyer · University Gymnasium","T-shirt design · Peradeniya University Botanical Society","Sinhala typographic event logo · The Storm","Vibhava music night poster"];
+  const caps=["Equinox '25 Astro Night sponsor poster · Rotaract UoP & FASE","Vibhava 87th General Convocation thank-you poster","Chess practice flyer · University Gymnasium","T-shirt design · Peradeniya University Botanical Society","Sinhala typographic event logo · The Storm","Vibhava music night poster","Self-defense workshop flyer · Science Batch 22","Batch meetup cricket tournament 2024 flyer"];
   for(let n=1;n<=24;n++){const cap=caps[n-1]||'Design by Meshan Nawod';const b=document.createElement('button');b.hidden=true;b.dataset.cap=cap;
     const i=new Image();i.alt=cap;i.src=`assets/img/design/design-${n}.jpg`;i.loading='lazy';
     const fc=document.createElement('figcaption');fc.textContent=cap;
