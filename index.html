@@ -78,6 +78,8 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.025em;margin:6px 0 28px;l
 .chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.92rem}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .panel h3{margin:0 0 12px;font-size:1.05rem}
+.tgroup{margin:14px 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.panel h3+.tgroup{margin-top:0}
 @media (max-width:860px){.about{grid-template-columns:1fr}}
 
 /* timeline */
@@ -213,13 +215,22 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
   <div class="about">
     <div>
       <p>I'm <strong>M.D.M.N. Appuhami</strong>, known as <strong>Meshan Nawod</strong>. I study Physics at the Faculty of Science, University of Peradeniya, Sri Lanka. I'm interested in physics, mathematics, computational science and AI, and I learn best by building working projects.</p>
-      <p>My work ranges from ESP32 and Raspberry Pi hardware and PHP/MySQL dashboards to Bash scripts that set up an HPC cluster, Python computer-vision tools, and websites for university departments and research centres. I also design: posters, social media graphics, photo manipulations and 3D renders in Photoshop, Illustrator and Blender. Outside the lab I help run student organisations and community service projects.</p>
+      <p>My work ranges from ESP32 and Raspberry Pi hardware and PHP/MySQL dashboards to Bash scripts that set up an HPC cluster, Python computer-vision tools, and websites for university departments and research centres. I also design: posters, social media graphics, photo edits, videos and 3D renders with Adobe Creative Cloud (Photoshop, Illustrator, Lightroom, Premiere Pro, After Effects) and Blender, and I build game scenes in Unreal Engine and Unity. For electronics I use KiCad and Tinkercad. Outside the lab I help run student organisations and community service projects.</p>
     </div>
     <div class="panel">
       <h3>Tools I use</h3>
+      <p class="tgroup">Code &amp; systems</p>
       <ul class="chips">
-        <li>Python</li><li>PHP · MySQL</li><li>JavaScript</li><li>HTML · CSS</li><li>C/C++ (ESP32)</li><li>Bash · Linux</li><li>Slurm · HPC</li><li>OpenCV · NumPy</li><li>Raspberry Pi</li><li>Google Sites</li><li>Tinkercad</li><li>555 timers · logic ICs</li><li>PySide6 · Qt</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Blender</li>
+        <li>Python</li><li>PHP · MySQL</li><li>JavaScript</li><li>HTML · CSS</li><li>C/C++ (ESP32)</li><li>Bash · Linux</li><li>Slurm · HPC</li><li>OpenCV · NumPy</li><li>Raspberry Pi</li><li>PySide6 · Qt</li><li>Google Sites</li>
       </ul>
+      <p class="tgroup">Electronics</p>
+      <ul class="chips"><li>KiCad</li><li>Tinkercad</li><li>555 timers · logic ICs</li></ul>
+      <p class="tgroup">Design, photo &amp; video</p>
+      <ul class="chips"><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe Lightroom</li><li>Adobe Premiere Pro</li><li>Adobe After Effects</li><li>Canva</li></ul>
+      <p class="tgroup">3D &amp; game engines</p>
+      <ul class="chips"><li>Blender</li><li>Unreal Engine</li><li>Unity</li><li>FPS Creator</li></ul>
+      <p class="tgroup">Office</p>
+      <ul class="chips"><li>Microsoft Office (Word · Excel · PowerPoint)</li></ul>
     </div>
   </div>
 </section>
@@ -403,12 +414,16 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
 
 <section id="design" class="wrap reveal">
   <div class="kicker">07 · Design</div>
-  <h2>Graphic design &amp; 3D</h2>
-  <p class="sub">I design posters, social media graphics, logos, photo manipulations and 3D scenes for the Faculty of Science, PAA.UP, student societies and my own projects.</p>
+  <h2>Design, video &amp; 3D</h2>
+  <p class="sub">I design posters, social media graphics, logos, photo edits, videos, motion graphics, 3D scenes and game worlds for the Faculty of Science, PAA.UP, student societies and my own projects.</p>
   <div class="cgrid" style="margin-bottom:22px">
     <div class="panel"><h3>Adobe Photoshop</h3><p>Photo manipulation, compositing, event posters and social media posts.</p></div>
     <div class="panel"><h3>Adobe Illustrator</h3><p>Logos, vector illustrations, branding and print-ready layouts.</p></div>
+    <div class="panel"><h3>Adobe Lightroom</h3><p>Photo editing and colour grading for event and project photos.</p></div>
+    <div class="panel"><h3>Premiere Pro &amp; After Effects</h3><p>Video editing, motion graphics, titles and visual effects.</p></div>
     <div class="panel"><h3>Blender</h3><p>3D modelling, lighting and rendering for scenes and product visuals.</p></div>
+    <div class="panel"><h3>Unreal Engine, Unity &amp; FPS Creator</h3><p>Building 3D game worlds and interactive scenes.</p></div>
+    <div class="panel"><h3>Canva &amp; MS Office</h3><p>Quick social posts, presentations, reports and spreadsheets.</p></div>
     <div class="panel"><h3>Where I've used it</h3><p>The Faculty of Science Web Committee (Facebook page and website graphics), PAA.UP and the Physics Department, and Vibhava.</p></div>
   </div>
   <div class="dgallery" id="dgallery"></div>
@@ -514,7 +529,7 @@ btn.onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':match
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // typed roles
-const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic & 3D designer','IoT & automation builder','Science communicator','Junior Treasurer · Vibhava 2026'];
+const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic, video & 3D designer','IoT & automation builder','Science communicator','Junior Treasurer · Vibhava 2026'];
 const el=document.getElementById('typed');let ri=0,ci=0,del=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){const w=roles[ri];if(reduce){el.textContent=roles.join(' · ');return}
