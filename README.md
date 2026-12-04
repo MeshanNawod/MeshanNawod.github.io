@@ -8,4 +8,4 @@ It's a single static page (`index.html` plus `assets/img/`) with no build step. 
 
 ## License
 
-This project is licensed under the GNU General Public License v2.0 or later (GPL-2.0-or-later). See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
