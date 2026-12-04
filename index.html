@@ -147,6 +147,9 @@ h3.sub3{margin:34px 0 14px;font-size:1.3rem;letter-spacing:-.01em}
 .dgallery{columns:3 240px;column-gap:12px}
 .dgallery button{display:block;width:100%;margin:0 0 12px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--card);break-inside:avoid}
 .dgallery img{width:100%;height:auto;transition:transform .4s}
+.dbanner{all:unset;display:block;cursor:zoom-in;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dbanner img{width:100%;height:auto}
+.dgallery figcaption{font-size:.8rem;color:var(--muted);padding:8px 10px;text-align:left}
 .dgallery button:hover img{transform:scale(1.04)}
 
 /* community */
@@ -218,7 +221,7 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
     <div class="stats">
       <div class="stat"><b id="repoCount">20+</b><span>public repositories</span></div>
       <div class="stat"><b>5</b><span>university websites I build or edit</span></div>
-      <div class="stat"><b>7</b><span>attendance methods in Sentinel Swarm</span></div>
+      <div class="stat"><b>100+</b><span>flyers designed in first year</span></div>
       <div class="stat"><b>100+</b><span>PhyBits summaries edited</span></div>
     </div>
   </div>
@@ -479,6 +482,8 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
   <h3 class="sub3">More Blender work on Facebook</h3>
   <div class="grid fbgrid"><a class="card fbcard" href="https://www.facebook.com/share/v/1A2zYjrCXb/" target="_blank" rel="noopener"><span class="fbi">▶</span><h3>Blender animation <small>↗</small></h3><p>Video post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/v/1ECyHXHbhV/" target="_blank" rel="noopener"><span class="fbi">▶</span><h3>Blender animation <small>↗</small></h3><p>Video post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/p/19z6ExPnqk/" target="_blank" rel="noopener"><span class="fbi">◆</span><h3>Blender renders <small>↗</small></h3><p>Photo post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/p/1EGKqkU2jp/" target="_blank" rel="noopener"><span class="fbi">◆</span><h3>Blender renders <small>↗</small></h3><p>Photo post on my Facebook profile.</p></a></div>
   <h3 class="sub3">Graphic design</h3>
+  <p class="sub" style="margin:-4px 0 16px">In my first year at university alone I designed <strong>100+ flyers</strong>, plus logos, T-shirts and poster boards for societies, clubs and events. A few of them:</p>
+  <button class="zoomable dbanner" data-cap="Students' Heroes Day 2025 banner, in Sinhala, Tamil and English"><img src="assets/img/design/banner-students-heroes-day.jpg" alt="Long red Students' Heroes Day 2025 banner with raised fists and text in Sinhala, Tamil and English" loading="lazy"></button>
   <div class="dgallery" id="dgallery"></div>
   <div class="btns" style="margin-top:20px">
     <a class="btn primary" href="https://www.instagram.com/meshan_nawod/" target="_blank" rel="noopener">See more designs on Instagram ↗</a>
@@ -621,11 +626,13 @@ const lb=document.getElementById('lightbox');
 const openLb=b=>{const i=b.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.querySelector('p').textContent=b.dataset.cap||'';lb.showModal()};
 document.querySelectorAll('#gallery button, .gallery-set button, .zoomable').forEach(b=>b.onclick=()=>openLb(b));
 
-// design gallery: shows assets/img/design/design-1.jpg ... design-24.jpg, skipping missing files
+// design gallery: assets/img/design/design-N.jpg with captions
 (()=>{const g=document.getElementById('dgallery');
-  for(let n=1;n<=24;n++){const b=document.createElement('button');b.hidden=true;b.dataset.cap='Design by Meshan Nawod';
-    const i=new Image();i.alt=`Design work ${n} by Meshan Nawod`;i.src=`assets/img/design/design-${n}.jpg`;
-    i.onload=()=>b.hidden=false;i.onerror=()=>b.remove();b.onclick=()=>openLb(b);b.append(i);g.append(b)}})();
+  const caps=["Equinox '25 Astro Night sponsor poster · Rotaract UoP & FASE","Vibhava 87th General Convocation thank-you poster","Chess practice flyer · University Gymnasium","T-shirt design · Peradeniya University Botanical Society","Sinhala typographic event logo · The Storm","Vibhava music night poster"];
+  for(let n=1;n<=24;n++){const cap=caps[n-1]||'Design by Meshan Nawod';const b=document.createElement('button');b.hidden=true;b.dataset.cap=cap;
+    const i=new Image();i.alt=cap;i.src=`assets/img/design/design-${n}.jpg`;i.loading='lazy';
+    const fc=document.createElement('figcaption');fc.textContent=cap;
+    i.onload=()=>b.hidden=false;i.onerror=()=>b.remove();b.onclick=()=>openLb(b);b.append(i,fc);g.append(b)}})();
 lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')lb.close()};
 
 // highlights (curated)
