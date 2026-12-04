@@ -114,6 +114,18 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.025em;margin:6px 0 28px;l
 .hw+.hw{margin-top:56px}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);background:var(--line)}
 .card .thumb{margin-bottom:4px}
+.thumb.site{aspect-ratio:16/10;object-position:top}
+.blender{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0 0 22px}
+.blender figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.blender figure.wide{grid-column:1/-1}
+.blender img,.blender video{width:100%;display:block;background:#000}
+.blender figure.wide img{aspect-ratio:16/9;object-fit:cover}
+.blender video{aspect-ratio:1/1;object-fit:cover}
+.blender figcaption{padding:12px 16px;font-size:.92rem;color:var(--muted)}
+.blender figcaption b{color:var(--fg);display:block;font-size:1rem}
+.fbgrid{margin:0 0 22px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.fbi{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#1877f2;color:#fff;font-size:.9rem}
+h3.sub3{margin:34px 0 14px;font-size:1.3rem;letter-spacing:-.01em}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
@@ -426,6 +438,15 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
     <div class="panel"><h3>Canva &amp; MS Office</h3><p>Quick social posts, presentations, reports and spreadsheets.</p></div>
     <div class="panel"><h3>Where I've used it</h3><p>The Faculty of Science Web Committee (Facebook page and website graphics), PAA.UP and the Physics Department, and Vibhava.</p></div>
   </div>
+  <h3 class="sub3">Blender 3D projects</h3>
+  <div class="blender">
+    <figure class="wide"><img src="assets/img/blender/cactus-balloon.jpg" alt="Blender render: a cartoon cactus with a halo raising its arms next to a smiling red balloon" loading="lazy"><figcaption><b>Cactus &amp; Balloon</b>Character modelling, materials and lighting in Blender (Cycles render).</figcaption></figure>
+    <figure><video src="assets/video/blender-spikes.mp4" poster="assets/img/blender/spikes-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Blender animation of a glossy red spiked sphere rotating on black"></video><figcaption><b>Spiked sphere</b>Procedural modelling and glossy shading, animated loop.</figcaption></figure>
+    <figure><video src="assets/video/blender-buoy.mp4" poster="assets/img/blender/buoy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Blender animation of a red buoy light floating on a stormy ocean at dusk" style="aspect-ratio:3/2"></video><figcaption><b>Buoy in a storm</b>Ocean simulation, night lighting and reflections.</figcaption></figure>
+  </div>
+  <h3 class="sub3">More Blender work on Facebook</h3>
+  <div class="grid fbgrid"><a class="card fbcard" href="https://www.facebook.com/share/v/1A2zYjrCXb/" target="_blank" rel="noopener"><span class="fbi">▶</span><h3>Blender animation <small>↗</small></h3><p>Video post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/v/1ECyHXHbhV/" target="_blank" rel="noopener"><span class="fbi">▶</span><h3>Blender animation <small>↗</small></h3><p>Video post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/p/19z6ExPnqk/" target="_blank" rel="noopener"><span class="fbi">◆</span><h3>Blender renders <small>↗</small></h3><p>Photo post on my Facebook profile.</p></a><a class="card fbcard" href="https://www.facebook.com/share/p/1EGKqkU2jp/" target="_blank" rel="noopener"><span class="fbi">◆</span><h3>Blender renders <small>↗</small></h3><p>Photo post on my Facebook profile.</p></a></div>
+  <h3 class="sub3">Graphic design</h3>
   <div class="dgallery" id="dgallery"></div>
   <div class="btns" style="margin-top:20px">
     <a class="btn primary" href="https://www.instagram.com/meshan_nawod/" target="_blank" rel="noopener">See more designs on Instagram ↗</a>
@@ -453,31 +474,37 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
   <h2>Sites I've built for the university</h2>
   <div class="grid">
     <a class="card" href="https://sites.google.com/view/paaup/" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/paaup.jpg" alt="Preview of the PAA.UP website" loading="lazy">
       <h3>PAA.UP <small>↗</small></h3>
       <p>The official site of the Physics Alumni Association of the University of Peradeniya, with its committee, news, events, workshops, donations, partners and an alumni directory.</p>
       <div class="meta"><span>Google Sites</span><span>Custom embeds</span></div>
     </a>
     <a class="card" href="https://sites.google.com/view/sercuop" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/serc.jpg" alt="Preview of the Solar Energy Research Center website" loading="lazy">
       <h3>Solar Energy Research Centre <small>↗</small></h3>
       <p>SERC is the University of Peradeniya's solar energy research centre. The site covers its vision, objectives, news, board of management and advisory panel.</p>
       <div class="meta"><span>Google Sites</span><span>Research</span></div>
     </a>
     <a class="card" href="https://sites.google.com/view/physics-of-rovs/home" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/rovs.jpg" alt="Preview of the Physics of ROVs website" loading="lazy">
       <h3>Physics of ROVs <small>↗</small></h3>
       <p>An educational site on the physics inside VideoRay underwater robots: buoyancy, thrust, underwater optics, PID control, sonar and acoustic navigation.</p>
       <div class="meta"><span>Google Sites</span><span>Science communication</span></div>
     </a>
     <a class="card" href="https://upps.soc.pdn.ac.lk/articles/phybits" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/phybits.jpg" alt="Preview of the PhyBits page" loading="lazy">
       <h3>PhyBits <small>↗</small></h3>
       <p>Bite-sized physics news for The Physical Society, University of Peradeniya. I'm one of its editors.</p>
       <div class="meta"><span>Writing</span><span>Physics news</span></div>
     </a>
     <a class="card" href="https://upps.soc.pdn.ac.lk/" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/physoc.jpg" alt="Preview of the Physical Society website" loading="lazy">
       <h3>The Physical Society (PhySoc) <small>↗</small></h3>
       <p>The website of the Physical Society, University of Peradeniya (SPS International Chapter 5597), with its events, notices, gallery and PhyBits.</p>
       <div class="meta"><span>Website</span><span>Student society</span></div>
     </a>
     <a class="card" href="https://tnd-guides.github.io/" target="_blank" rel="noopener">
+      <img class="thumb site" src="assets/img/sites/tnd-guides.jpg" alt="Preview of the TND Guides website" loading="lazy">
       <h3>TND Guides <small>↗</small></h3>
       <p>A platform where University of Peradeniya students teach other students.</p>
       <div class="meta"><span>GitHub Pages</span><span>Education</span></div>
