@@ -152,6 +152,9 @@ h3.sub3{margin:34px 0 14px;font-size:1.3rem;letter-spacing:-.01em}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .cgrid .panel p{margin:0;color:var(--muted);font-size:.95rem}
 .cgrid .panel .org{margin:0 0 8px}
+.cgrid.interests{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.interests .ico{font-size:1.5rem;display:block;margin-bottom:8px}
+.interests .panel h3{margin:0 0 8px}
 
 /* contact */
 .contact{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card));border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center}
@@ -226,14 +229,14 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
   <h2>Physics student. Builder. Designer. Communicator.</h2>
   <div class="about">
     <div>
-      <p>I'm <strong>M.D.M.N. Appuhami</strong>, known as <strong>Meshan Nawod</strong>. I study Physics at the Faculty of Science, University of Peradeniya, Sri Lanka. I'm interested in physics, mathematics, computational science and AI, and I learn best by building working projects.</p>
+      <p>I'm <strong>M.D.M.N. Appuhami</strong>, known as <strong>Meshan Nawod</strong>. I study Physics at the Faculty of Science, University of Peradeniya, Sri Lanka. I'm interested in physics, mathematics, computational science, AI, radio and medical physics, and I learn best by building working projects.</p>
       <p>My work ranges from ESP32 and Raspberry Pi hardware and PHP/MySQL dashboards to Bash scripts that set up an HPC cluster, Python computer-vision tools, and websites for university departments and research centres. I also design: posters, social media graphics, photo edits, videos and 3D renders with Adobe Creative Cloud (Photoshop, Illustrator, Lightroom, Premiere Pro, After Effects) and Blender, and I build game scenes in Unreal Engine and Unity. For electronics I use KiCad and Tinkercad. Outside the lab I help run student organisations and community service projects.</p>
     </div>
     <div class="panel">
       <h3>Tools I use</h3>
       <p class="tgroup">Code &amp; systems</p>
       <ul class="chips">
-        <li>Python</li><li>PHP · MySQL</li><li>JavaScript</li><li>HTML · CSS</li><li>C/C++ (ESP32)</li><li>Bash · Linux</li><li>Slurm · HPC</li><li>OpenCV · NumPy</li><li>Raspberry Pi</li><li>PySide6 · Qt</li><li>Google Sites</li>
+        <li>Python</li><li>PHP · MySQL</li><li>JavaScript</li><li>HTML · CSS</li><li>C/C++ (ESP32)</li><li>Bash · Linux</li><li>Slurm · HPC</li><li>OpenCV · NumPy</li><li>Geant4</li><li>Raspberry Pi</li><li>PySide6 · Qt</li><li>Google Sites</li>
       </ul>
       <p class="tgroup">Electronics</p>
       <ul class="chips"><li>KiCad</li><li>Tinkercad</li><li>555 timers · logic ICs</li></ul>
@@ -244,6 +247,14 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
       <p class="tgroup">Office</p>
       <ul class="chips"><li>Microsoft Office (Word · Excel · PowerPoint)</li></ul>
     </div>
+  </div>
+  <h3 style="margin:40px 0 16px;font-size:1.3rem">What I'm curious about</h3>
+  <div class="cgrid interests">
+    <div class="panel"><span class="ico">📡</span><h3>Radio &amp; satellite communication</h3><p>Satellite links, radio signals and how they travel, spark-gap transmitters (where radio began), and long-range low-power LoRa networks.</p></div>
+    <div class="panel"><span class="ico">🧠</span><h3>AI from scratch</h3><p>Building neural networks from first principles, deep learning, and reinforcement learning, so I understand every line instead of calling a library.</p></div>
+    <div class="panel"><span class="ico">⚡</span><h3>Electronics &amp; robotics</h3><p>From single transistors up to a full 8-bit computer, ESP32 and Raspberry Pi systems, sensors, motors and control.</p></div>
+    <div class="panel"><span class="ico">☢️</span><h3>Medical physics</h3><p>Radiation physics and particle-transport simulation. I've worked with <strong>Geant4</strong>, CERN's toolkit for simulating how particles pass through matter.</p></div>
+    <div class="panel"><span class="ico">🖧</span><h3>Networks &amp; HPC</h3><p>Computer networks and clusters: I built a Slurm cluster for the Physics lab, and an OSI/TCP-IP network simulator.</p></div>
   </div>
 </section>
 
@@ -556,7 +567,7 @@ btn.onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':match
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // typed roles
-const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic, video & 3D designer','IoT & automation builder','Science communicator','Junior Treasurer · Vibhava 2026'];
+const roles=['Physics undergraduate','Web Developer (Trainee)','Graphic, video & 3D designer','IoT & automation builder','Radio, LoRa & satellite enthusiast','AI from scratch learner','Science communicator','Junior Treasurer · Vibhava 2026'];
 const el=document.getElementById('typed');let ri=0,ci=0,del=false;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function tick(){const w=roles[ri];if(reduce){el.textContent=roles.join(' · ');return}
