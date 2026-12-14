@@ -50,7 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div id="fit"><div id="scaler">
 
 <style>
-#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v9.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
+#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v10.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
 #card .a{position:absolute}
 #o_title{left:90px;width:460px;top:352px;height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 40px/1 Merriweather,serif;color:#70301b;letter-spacing:-.4px;white-space:nowrap;text-transform:uppercase}
 #o_sub{left:90px;width:460px;top:404px;text-align:center;font:italic 23px/1.2 Roboto,sans-serif;color:#2e2e2e;white-space:nowrap}
@@ -62,12 +62,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 #o_info .in div{padding-left:14px;text-indent:-14px;overflow-wrap:anywhere}
 #o_info b{font-weight:700}
 #o_info .si{font-family:"Noto Sans Sinhala",sans-serif;font-size:.9em}
-#o_frame{left:137px;top:1094px;width:372px;height:216px;overflow:hidden}
+#o_frame{left:137px;top:1086px;width:372px;height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly}
+#o_frame .grp{flex:none}
+#o_frame .in{display:flex;flex-direction:column;justify-content:space-evenly;min-height:100%}
 #card h3{margin:0;font:700 22px/26px Roboto,sans-serif;color:#6b2f1a;text-transform:uppercase}
-#o_frame p{margin:0 0 12px;font-size:18px;line-height:1.17;color:#0a0a0a;overflow-wrap:anywhere}
-#o_frame p:last-child{margin:0}
+#o_frame p{margin:0;font-size:17.3px;line-height:1.17;color:#0a0a0a;overflow-wrap:anywhere}
 #o_fh{left:200px;top:1377px;white-space:nowrap}
-#o_fun{left:146px;top:1404px;width:370px;height:87px;margin:0;font-size:18px;line-height:1.17;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;text-indent:12px}
+#o_fun{left:142px;top:1399px;width:372px;height:80px;margin:0;font-size:17.3px;line-height:1.15;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#o_fun span{display:block;overflow-wrap:anywhere;white-space:pre-line;text-indent:12px}
 #o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
 #o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
 #o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
@@ -85,9 +87,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div class="a" id="o_sub"></div>
   <div class="a" id="o_img"></div>
   <div class="a" id="o_info"></div>
-  <div class="a" id="o_frame"><h3 id="o_wh"></h3><p id="o_w"></p><h3 id="o_yh"></h3><p id="o_y"></p></div>
+  <div class="a" id="o_frame"><div class="grp" id="g_w"><h3 id="o_wh"></h3><p id="o_w"></p></div><div class="grp" id="g_y"><h3 id="o_yh"></h3><p id="o_y"></p></div></div>
   <h3 class="a" id="o_fh"></h3>
-  <p class="a" id="o_fun"></p>
+  <div class="a" id="o_fun"><span id="o_funt"></span></div>
   <div class="a" id="o_foot"></div>
   <div class="a" id="o_bot"></div>
   <div class="a" id="o_l1"></div>
@@ -196,14 +198,16 @@ function shrink(el,base,min,lh,w){el.style.fontSize=base+'px';if(lh)el.style.lin
   while(over()&&s>min){s-=.5;el.style.fontSize=s+'px';if(lh)el.style.lineHeight=(lh*s/base)+'px'}return !over()}
 /* shrink until the content's real height fits the box */
 function shrinkBox(el,base,min){let s=base;el.style.fontSize=s+'px';const inner=el.firstElementChild;
-  const h=()=>inner&&el.id==='o_info'?inner.scrollHeight:el.scrollHeight;
+  const h=()=>inner?inner.scrollHeight:el.scrollHeight;
   while(h()>el.clientHeight+1&&s>min){s-=.5;el.style.fontSize=s+'px'}return h()<=el.clientHeight+1}
-function fitFrame(){const f=$('o_frame');let s=18,ok;for(;;){f.querySelectorAll('p').forEach(p=>{p.style.fontSize=s+'px'});ok=f.scrollHeight<=f.clientHeight+1;if(ok||s<=11)break;s-=.5}return ok}
+function fitFrame(){const f=$('o_frame');let s=17.3,ok;const need=()=>[...f.children].reduce((a,c)=>a+(c.style.display==='none'?0:c.scrollHeight),0)+10;
+  for(;;){f.querySelectorAll('p').forEach(p=>{p.style.fontSize=s+'px'});ok=need()<=f.clientHeight;if(ok||s<=11)break;s-=.5}return ok}
 
 function render(){
   tx('o_title',cur.title);tx('o_sub',cur.sub);
   tx('o_wh','Where to see:');tx('o_w',cur.w);tx('o_yh','Why it matters:');tx('o_y',cur.y);
-  tx('o_fh','Fun fact!:');tx('o_fun',cur.fun);
+  tx('o_fh','Fun fact!:');tx('o_funt',cur.fun);
+  $('g_w').style.display=cur.w.trim()?'':'none';$('g_y').style.display=cur.y.trim()?'':'none';
   const rows=[['Common Name',esc(cur.common)+(cur.local?` <span class="si">(${esc(cur.local)})</span>`:'')],['Scientific Name',cur.sci?'<i>'+esc(cur.sci)+'</i>':''],['Painted by',esc(cur.painter)]].filter(r=>r[1].trim());
   $('o_info').innerHTML='<div class="in">'+rows.map(r=>`<div>▪&nbsp;<b>${r[0]}:</b> ${r[1]}</div>`).join('')+'</div>';
   if(($('o_img').firstChild||{}).dataset?.src!==cur.img)$('o_img').innerHTML=cur.img?`<img alt="" data-src="${esc(cur.img)}" src="${esc(cur.img)}">`:'';placeImg();$('zoom').value=cur.z;
@@ -214,7 +218,7 @@ function render(){
   if(!shrink($('o_sub'),23,14,0,1))bad.push('tagline');
   if(!shrinkBox($('o_info'),18,11))bad.push('names box');
   if(!fitFrame())bad.push('Where to see / Why it matters');
-  if(!shrinkBox($('o_fun'),18,11))bad.push('fun fact');
+  if(!shrinkBox($('o_fun'),17.3,11))bad.push('fun fact');
   $('warn').textContent=bad.length?'Too long to fit: '+bad.join(', ')+'. Please shorten.':'';
 }
 /* photo: cover-fit, then pan + zoom like a profile picture */
