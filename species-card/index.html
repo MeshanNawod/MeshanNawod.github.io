@@ -26,6 +26,7 @@ header p{margin:4px 0 0;font-size:14px;opacity:.85}
 .btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--pane);color:var(--ink);cursor:pointer;font-weight:700}
 .btn.pri{background:#ecd6b4;color:#4a2a17;border-color:#c9a77c}
 header .btn{border-color:#ffffff55;background:#ffffff1a;color:#fff}
+header select.btn option{color:#111}
 header .btn.pri{background:#ecd6b4;color:#4a2a17}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #c98a3c;outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:20px 16px 60px}
@@ -39,6 +40,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 <header>
   <div><h1>Species card maker</h1><p>Endemic Wild Treasures · 6 × 15 cm tag</p></div>
   <div class="acts">
+    <select id="qual" class="btn" aria-label="Download size"><option value="3">Standard · 1920 × 4800</option><option value="4" selected>High · 2560 × 6400</option><option value="6">Max · 3840 × 9600</option></select>
     <button class="btn pri" id="dl">Download PNG</button>
     <button class="btn" id="pr">Print</button>
   </div>
@@ -48,7 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div id="fit"><div id="scaler">
 
 <style>
-#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v6.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
+#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v9.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
 #card .a{position:absolute}
 #o_title{left:90px;width:460px;top:352px;height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 40px/1 Merriweather,serif;color:#70301b;letter-spacing:-.4px;white-space:nowrap;text-transform:uppercase}
 #o_sub{left:90px;width:460px;top:404px;text-align:center;font:italic 23px/1.2 Roboto,sans-serif;color:#2e2e2e;white-space:nowrap}
@@ -276,14 +278,22 @@ function save(blob,name){const a=document.createElement('a');a.href=URL.createOb
 $('exp').onclick=()=>save(new Blob([JSON.stringify({logos,lib})],{type:'application/json'}),'species-cards.json');
 $('imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d.logos)logos=d.logos;if(d.lib)Object.assign(lib,d.lib);store.set('sc2_logos',logos);store.set('sc2_lib',lib);list();render();msg('Imported.')}catch(err){msg('That file is not a species-cards backup.')}})});
 
+/* export: chosen size, photo pre-resampled with high-quality smoothing so it stays sharp */
+function hqResize(img,w,h){let src=img,cw=img.naturalWidth,ch=img.naturalHeight;
+  while(cw/2>=w&&ch/2>=h){const c=document.createElement('canvas');c.width=Math.round(cw/2);c.height=Math.round(ch/2);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;cw=c.width;ch=c.height}
+  const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/png')}
+async function snap(scale){const im=$('o_img').querySelector('img'),old=im&&im.src;
+  if(im){const g=geo();if(g&&im.naturalWidth>g.dw*scale*1.05){im.src=hqResize(im,g.dw*scale,g.dh*scale);await im.decode().catch(()=>{})}}
+  try{return await html2canvas($('card'),{scale,backgroundColor:'#ffffff',logging:false})}finally{if(im&&old){im.src=old}}}
 $('dl').onclick=async()=>{const b=$('dl');b.textContent='Making…';b.disabled=true;const sc=$('scaler'),t=sc.style.transform;sc.style.transform='none';
-  try{await document.fonts.ready;const c=await html2canvas($('card'),{scale:outScale(),backgroundColor:'#ffffff',logging:false});
-    c.toBlob(bl=>save(bl,((cur.common||cur.title||'species').split('/')[0].replace(/[^\w\- ]+/g,'').trim()||'species')+' card.png'),'image/png')}
+  const want=+$('qual').value;let c=null;
+  try{await document.fonts.ready;
+    for(const s of [want,4,3].filter((v,i,a)=>v<=want&&a.indexOf(v)===i)){try{c=await snap(s);const bl=await new Promise(r=>c.toBlob(r,'image/png'));if(bl){
+      save(bl,((cur.common||cur.title||'species').split('/')[0].replace(/[^\w\- ]+/g,'').trim()||'species')+` card ${c.width}x${c.height}.png`);
+      msg(s<want?`This device could not make ${640*want} px wide, so it saved ${c.width} × ${c.height} px.`:`Saved ${c.width} × ${c.height} px PNG.`);break}c=null}catch(e){c=null}}
+    if(!c)msg('Could not make the image on this device.')}
   catch(e){msg('Could not make the image: '+e.message)}
   sc.style.transform=t;b.textContent='Download PNG';b.disabled=false};
-/* export scale: high enough that the photo and logos keep their own pixels (3× to 4×; phones cannot make bigger canvases) */
-function outScale(){let s=3;const g=geo();if(g)s=Math.max(s,(+cur.iw)/g.dw);
-  if(logos.l1)s=Math.max(s,(+logos.l1w||0)/68);if(logos.l2)s=Math.max(s,(+logos.l2w||0)/66);return Math.min(4,Math.ceil(s*2)/2)}
 $('pr').onclick=()=>window.print();
 
 loadStore().then(()=>{logos=store.get('sc2_logos',{l1:'',l2:''});lib=store.get('sc2_lib',{});cur=Object.assign({},SAMPLE,store.get('sc2_draft',{}));
