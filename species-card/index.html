@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2ea,#141a14);--pane:light-dark(#fff,#1f271f);--ink:light-dark(#1d261d,#e6ece4);--mut:light-dark(#5d6a5c,#9fb09d);--line:light-dark(#d5ddd2,#344134);--acc:#2b4a2b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,"Noto Sans Sinhala",system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -66,8 +67,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 #o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
 #o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
 #o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
-#o_foot{left:128px;width:384px;top:1515px;height:26px;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap}
-#o_bot{left:0;width:640px;top:1572px;text-align:center;font:400 12.85px/16px Roboto,sans-serif;color:#111;white-space:nowrap}
+#o_foot{left:128px;width:384px;top:1515px;height:26px;overflow:hidden;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap}
+#o_bot{left:30px;width:580px;top:1572px;height:16px;overflow:hidden;text-align:center;font:400 12.85px/16px Roboto,sans-serif;color:#111;white-space:nowrap}
 #o_l1,#o_l2{display:none;background:#2b4a2b;align-items:center;justify-content:center}
 #o_l1{left:60px;top:1497px;width:68px;height:66px}
 #o_l2{left:518px;top:1497px;width:62px;height:66px}
@@ -242,7 +243,7 @@ function ribbon(){const c=document.createElement('canvas').getContext('2d');c.fo
   $('o_rib').innerHTML=[...RIB].map((ch,i)=>{const t=at(d+ws[i]/2);d+=ws[i];const x=q(t,0),y=q(t,1);
     const a=Math.atan2(2*(1-t)*(P[1][1]-P[0][1])+2*t*(P[2][1]-P[1][1]),2*(1-t)*(P[1][0]-P[0][0])+2*t*(P[2][0]-P[1][0]))*180/Math.PI;
     return `<span style="left:${(x-ws[i]/2).toFixed(2)}px;top:${(y-21.9).toFixed(2)}px;width:${ws[i].toFixed(2)}px;transform:rotate(${a.toFixed(2)}deg)">${esc(ch)}</span>`}).join('')}
-function series(){ribbon();tx('o_head',HEAD);tx('o_foot',FOOT);tx('o_bot',BOT)}
+function series(){ribbon();tx('o_head',HEAD);tx('o_foot',FOOT);tx('o_bot',BOT);shrink($('o_foot'),19.75,12,0,1);shrink($('o_bot'),12.85,8,0,1)}
 
 function fill(){KEYS.forEach(k=>{const e=$(k);if(e&&k!=='img')e.value=cur[k]??''})}
 
