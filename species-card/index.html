@@ -63,12 +63,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 #o_frame p:last-child{margin:0}
 #o_fh{left:200px;top:1377px;white-space:nowrap}
 #o_fun{left:146px;top:1404px;width:370px;height:87px;margin:0;font-size:18px;line-height:21px;white-space:pre-line;text-indent:12px}
+#o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
+#o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
+#o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
+#o_foot{left:128px;width:384px;top:1515px;height:26px;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap}
+#o_bot{left:0;width:640px;top:1572px;text-align:center;font:400 12.85px/16px Roboto,sans-serif;color:#111;white-space:nowrap}
 #o_l1,#o_l2{display:none;background:#2b4a2b;align-items:center;justify-content:center}
 #o_l1{left:60px;top:1497px;width:68px;height:66px}
 #o_l2{left:518px;top:1497px;width:62px;height:66px}
 #o_l1 img,#o_l2 img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 <div id="card">
+  <div class="a" id="o_rib"></div>
+  <div class="a" id="o_head"></div>
   <div class="a" id="o_title"></div>
   <div class="a" id="o_sub"></div>
   <div class="a" id="o_img"></div>
@@ -76,6 +83,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div class="a" id="o_frame"><h3 id="o_wh"></h3><p id="o_w"></p><h3 id="o_yh"></h3><p id="o_y"></p></div>
   <h3 class="a" id="o_fh"></h3>
   <p class="a" id="o_fun"></p>
+  <div class="a" id="o_foot"></div>
+  <div class="a" id="o_bot"></div>
   <div class="a" id="o_l1"></div>
   <div class="a" id="o_l2"></div>
 </div>
@@ -222,6 +231,19 @@ box.addEventListener('wheel',e=>{if(!cur.img)return;e.preventDefault();const[x,y
 $('zoom').addEventListener('input',e=>{setZoom(+e.target.value);saveDraft()});
 $('refit').onclick=()=>{cur.z=1;cur.px=0;cur.py=0;placeImg();$('zoom').value=1;saveDraft()};
 
+/* fixed series text, drawn as real text */
+const RIB='Endemic Wild Treasures'.toUpperCase(),HEAD="Art for Conservation:\nCelebrating Sri Lanka's\nEndemic Flora",
+  FOOT='Botanical Society - University of Peradeniya',BOT='Attached with pouch • Art for Conservation • 100% Recycled Cotton Paper • 6 cm × 15 cm';
+function ribbon(){const c=document.createElement('canvas').getContext('2d');c.font='700 25.5px Roboto,sans-serif';
+  const P=[[150,207],[320,168],[490,207]],q=(t,i)=>(1-t)**2*P[0][i]+2*(1-t)*t*P[1][i]+t*t*P[2][i];
+  const L=[];let len=0,px=P[0][0],py=P[0][1];for(let i=1;i<=400;i++){const t=i/400,x=q(t,0),y=q(t,1);len+=Math.hypot(x-px,y-py);L.push([len,t]);px=x;py=y}
+  const at=d=>{const e=L.find(v=>v[0]>=d)||L[L.length-1];return e[1]};
+  const ws=[...RIB].map(ch=>c.measureText(ch).width),tot=ws.reduce((a,b)=>a+b,0);let d=(len-tot)/2;
+  $('o_rib').innerHTML=[...RIB].map((ch,i)=>{const t=at(d+ws[i]/2);d+=ws[i];const x=q(t,0),y=q(t,1);
+    const a=Math.atan2(2*(1-t)*(P[1][1]-P[0][1])+2*t*(P[2][1]-P[1][1]),2*(1-t)*(P[1][0]-P[0][0])+2*t*(P[2][0]-P[1][0]))*180/Math.PI;
+    return `<span style="left:${(x-ws[i]/2).toFixed(2)}px;top:${(y-21.9).toFixed(2)}px;width:${ws[i].toFixed(2)}px;transform:rotate(${a.toFixed(2)}deg)">${esc(ch)}</span>`}).join('')}
+function series(){ribbon();tx('o_head',HEAD);tx('o_foot',FOOT);tx('o_bot',BOT)}
+
 function fill(){KEYS.forEach(k=>{const e=$(k);if(e&&k!=='img')e.value=cur[k]??''})}
 
 function fit(){const s=$('fit').clientWidth/640;$('scaler').style.transform=`scale(${s})`;$('fit').style.height=(1600*s)+'px'}
@@ -257,7 +279,7 @@ function outScale(){let s=3;const g=geo();if(g)s=Math.max(s,(+cur.iw)/g.dw);
 $('pr').onclick=()=>window.print();
 
 loadStore().then(()=>{logos=store.get('sc2_logos',{l1:'',l2:''});lib=store.get('sc2_lib',{});cur=Object.assign({},SAMPLE,store.get('sc2_draft',{}));
-  fill();list();render();document.fonts.ready.then(render)});
+  fill();list();series();render();document.fonts.ready.then(()=>{series();render()})});
 }
 </script>
 <style>
