@@ -69,12 +69,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 #o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
 #o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
 #o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
-#o_foot{left:128px;width:384px;top:1515px;height:26px;overflow:hidden;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap}
+#o_foot{left:127px;width:389px;top:1515px;height:26px;overflow:hidden;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap;text-align:center}
 #o_bot{left:30px;width:580px;top:1572px;height:16px;overflow:hidden;text-align:center;font:400 12.85px/16px Roboto,sans-serif;color:#111;white-space:nowrap}
 #o_l1,#o_l2{display:flex;align-items:center;justify-content:center}
-#o_l1{left:60px;top:1496px;width:66px;height:64px}
-#o_l2{left:519px;top:1498px;width:60px;height:62px}
-#o_l1 img,#o_l2 img{max-width:100%;max-height:100%;object-fit:contain}
+#o_l1{left:57px;top:1500px;width:56px;height:56px}
+#o_l2{left:533px;top:1500px;width:49px;height:56px}
+#o_l1 img,#o_l2 img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 </style>
 <div id="card">
   <div class="a" id="o_rib"></div>
@@ -205,7 +205,7 @@ function render(){
   const rows=[['Common Name',esc(cur.common)+(cur.local?` <span class="si">(${esc(cur.local)})</span>`:'')],['Scientific Name',cur.sci?'<i>'+esc(cur.sci)+'</i>':''],['Painted by',esc(cur.painter)]].filter(r=>r[1].trim());
   $('o_info').innerHTML='<div class="in">'+rows.map(r=>`<div>▪&nbsp;<b>${r[0]}:</b> ${r[1]}</div>`).join('')+'</div>';
   if(($('o_img').firstChild||{}).dataset?.src!==cur.img)$('o_img').innerHTML=cur.img?`<img alt="" data-src="${esc(cur.img)}" src="${esc(cur.img)}">`:'';placeImg();$('zoom').value=cur.z;
-  const DEFLOGO={l1:'logo-uni-v5.png',l2:'logo-botsoc-v5.png'};
+  const DEFLOGO={l1:'logo-uni-v7.png',l2:'logo-botsoc-v7.png'};
   [['o_l1','l1'],['o_l2','l2']].forEach(([o,k])=>{const src=logos[k]||DEFLOGO[k],e=$(o);if((e.firstChild||{}).dataset?.src!==src)e.innerHTML=`<img alt="" data-src="${esc(src)}" src="${esc(src)}">`});
   const bad=[];
   if(!shrink($('o_title'),40,22,0,1))bad.push('title');
