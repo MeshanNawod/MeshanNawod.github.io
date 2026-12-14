@@ -48,30 +48,32 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div id="fit"><div id="scaler">
 
 <style>
-#card{position:relative;width:640px;height:1600px;background:#fff url("bg.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
+#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v5.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
 #card .a{position:absolute}
 #o_title{left:90px;width:460px;top:352px;height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 40px/1 Merriweather,serif;color:#70301b;letter-spacing:-.4px;white-space:nowrap;text-transform:uppercase}
 #o_sub{left:90px;width:460px;top:404px;text-align:center;font:italic 23px/1.2 Roboto,sans-serif;color:#2e2e2e;white-space:nowrap}
 #o_img{left:139px;top:478px;width:362px;height:398px;background:#2d3a2a;overflow:hidden;touch-action:none;cursor:grab}
 #o_img.drag{cursor:grabbing}
 #o_img img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none}
-#o_info{left:142px;top:940px;width:356px;height:92px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:18px;line-height:21px;color:#111}
+#o_info{left:142px;top:938px;width:356px;height:96px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1.18;color:#111;overflow:hidden}
+#o_info .in{max-width:100%}
+#o_info .in div{padding-left:14px;text-indent:-14px;overflow-wrap:anywhere}
 #o_info b{font-weight:700}
-#o_info .si{font-family:"Noto Sans Sinhala",sans-serif;font-size:16px}
-#o_frame{left:137px;top:1094px;width:372px;height:216px}
+#o_info .si{font-family:"Noto Sans Sinhala",sans-serif;font-size:.9em}
+#o_frame{left:137px;top:1094px;width:372px;height:216px;overflow:hidden}
 #card h3{margin:0;font:700 22px/26px Roboto,sans-serif;color:#6b2f1a;text-transform:uppercase}
-#o_frame p{margin:0 0 12px;font-size:18px;line-height:21px;color:#0a0a0a}
+#o_frame p{margin:0 0 12px;font-size:18px;line-height:1.17;color:#0a0a0a;overflow-wrap:anywhere}
 #o_frame p:last-child{margin:0}
 #o_fh{left:200px;top:1377px;white-space:nowrap}
-#o_fun{left:146px;top:1404px;width:370px;height:87px;margin:0;font-size:18px;line-height:21px;white-space:pre-line;text-indent:12px}
+#o_fun{left:146px;top:1404px;width:370px;height:87px;margin:0;font-size:18px;line-height:1.17;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line;text-indent:12px}
 #o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
 #o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
 #o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
 #o_foot{left:128px;width:384px;top:1515px;height:26px;overflow:hidden;font:400 19.75px/26px Roboto,sans-serif;color:#fff;white-space:nowrap}
 #o_bot{left:30px;width:580px;top:1572px;height:16px;overflow:hidden;text-align:center;font:400 12.85px/16px Roboto,sans-serif;color:#111;white-space:nowrap}
-#o_l1,#o_l2{display:none;background:#2b4a2b;align-items:center;justify-content:center}
-#o_l1{left:60px;top:1497px;width:68px;height:66px}
-#o_l2{left:518px;top:1497px;width:62px;height:66px}
+#o_l1,#o_l2{display:flex;align-items:center;justify-content:center}
+#o_l1{left:60px;top:1496px;width:66px;height:64px}
+#o_l2{left:519px;top:1498px;width:60px;height:62px}
 #o_l1 img,#o_l2 img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 <div id="card">
@@ -147,12 +149,12 @@ input[type=range]{width:100%}
   </fieldset>
 
   <fieldset><legend>Logos</legend>
-    <p class="hint">The card already shows the logos from the original design. Upload clearer files to replace them; they are kept for every card.</p>
+    <p class="hint">The University and Bot Soc logos are built in. Upload a file only if you want to replace one; it is kept for every card.</p>
     <div class="g">
       <label>University logo (left)<input type="file" id="l1f" accept="image/*"></label>
       <label>Bot Soc logo (right)<input type="file" id="l2f" accept="image/*"></label>
     </div>
-    <button type="button" class="btn" id="lreset">Use original logos</button>
+    <button type="button" class="btn" id="lreset">Use built-in logos</button>
   </fieldset>
 
   <fieldset><legend>Backup</legend>
@@ -190,22 +192,27 @@ const tx=(id,v)=>{$(id).textContent=v};
 function shrink(el,base,min,lh,w){el.style.fontSize=base+'px';if(lh)el.style.lineHeight=lh+'px';let s=base;
   const over=()=>w?el.scrollWidth>el.clientWidth+1:el.scrollHeight>el.clientHeight+1;
   while(over()&&s>min){s-=.5;el.style.fontSize=s+'px';if(lh)el.style.lineHeight=(lh*s/base)+'px'}return !over()}
-function fitFrame(){const f=$('o_frame');let s=18,ok;for(;;){f.querySelectorAll('p').forEach(p=>{p.style.fontSize=s+'px';p.style.lineHeight=(s*21/18)+'px'});ok=f.scrollHeight<=f.clientHeight+1;if(ok||s<=13)break;s-=.5}return ok}
+/* shrink until the content's real height fits the box */
+function shrinkBox(el,base,min){let s=base;el.style.fontSize=s+'px';const inner=el.firstElementChild;
+  const h=()=>inner&&el.id==='o_info'?inner.scrollHeight:el.scrollHeight;
+  while(h()>el.clientHeight+1&&s>min){s-=.5;el.style.fontSize=s+'px'}return h()<=el.clientHeight+1}
+function fitFrame(){const f=$('o_frame');let s=18,ok;for(;;){f.querySelectorAll('p').forEach(p=>{p.style.fontSize=s+'px'});ok=f.scrollHeight<=f.clientHeight+1;if(ok||s<=11)break;s-=.5}return ok}
 
 function render(){
   tx('o_title',cur.title);tx('o_sub',cur.sub);
   tx('o_wh','Where to see:');tx('o_w',cur.w);tx('o_yh','Why it matters:');tx('o_y',cur.y);
   tx('o_fh','Fun fact!:');tx('o_fun',cur.fun);
   const rows=[['Common Name',esc(cur.common)+(cur.local?` <span class="si">(${esc(cur.local)})</span>`:'')],['Scientific Name',cur.sci?'<i>'+esc(cur.sci)+'</i>':''],['Painted by',esc(cur.painter)]].filter(r=>r[1].trim());
-  $('o_info').innerHTML=rows.map(r=>`<div>▪ <b>${r[0]}:</b> ${r[1]}</div>`).join('');
+  $('o_info').innerHTML='<div class="in">'+rows.map(r=>`<div>▪&nbsp;<b>${r[0]}:</b> ${r[1]}</div>`).join('')+'</div>';
   if(($('o_img').firstChild||{}).dataset?.src!==cur.img)$('o_img').innerHTML=cur.img?`<img alt="" data-src="${esc(cur.img)}" src="${esc(cur.img)}">`:'';placeImg();$('zoom').value=cur.z;
-  [['o_l1','l1'],['o_l2','l2']].forEach(([o,k])=>{const e=$(o);e.style.display=logos[k]?'flex':'none';e.innerHTML=logos[k]?`<img alt="" src="${esc(logos[k])}">`:''});
+  const DEFLOGO={l1:'logo-uni-v5.png',l2:'logo-botsoc-v5.png'};
+  [['o_l1','l1'],['o_l2','l2']].forEach(([o,k])=>{const src=logos[k]||DEFLOGO[k],e=$(o);if((e.firstChild||{}).dataset?.src!==src)e.innerHTML=`<img alt="" data-src="${esc(src)}" src="${esc(src)}">`});
   const bad=[];
   if(!shrink($('o_title'),40,22,0,1))bad.push('title');
   if(!shrink($('o_sub'),23,14,0,1))bad.push('tagline');
-  if(!shrink($('o_info'),18,12,21))bad.push('names box');
+  if(!shrinkBox($('o_info'),18,11))bad.push('names box');
   if(!fitFrame())bad.push('Where to see / Why it matters');
-  if(!shrink($('o_fun'),18,13,21))bad.push('fun fact');
+  if(!shrinkBox($('o_fun'),18,11))bad.push('fun fact');
   $('warn').textContent=bad.length?'Too long to fit: '+bad.join(', ')+'. Please shorten.':'';
 }
 /* photo: cover-fit, then pan + zoom like a profile picture */
