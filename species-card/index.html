@@ -50,7 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
   <div id="fit"><div id="scaler">
 
 <style>
-#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v10.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
+#card{position:relative;width:640px;height:1600px;background:#fff url("bg-v12.jpg") 0 0/640px 1600px no-repeat;font-family:Roboto,"Noto Sans Sinhala",sans-serif;color:#111;overflow:hidden}
 #card .a{position:absolute}
 #o_title{left:90px;width:460px;top:352px;height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font:700 40px/1 Merriweather,serif;color:#70301b;letter-spacing:-.4px;white-space:nowrap;text-transform:uppercase}
 #o_sub{left:90px;width:460px;top:404px;text-align:center;font:italic 23px/1.2 Roboto,sans-serif;color:#2e2e2e;white-space:nowrap}
@@ -67,9 +67,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 #o_frame .in{display:flex;flex-direction:column;justify-content:space-evenly;min-height:100%}
 #card h3{margin:0;font:700 22px/26px Roboto,sans-serif;color:#6b2f1a;text-transform:uppercase}
 #o_frame p{margin:0;font-size:17.3px;line-height:1.17;color:#0a0a0a;overflow-wrap:anywhere}
-#o_fh{left:200px;top:1377px;white-space:nowrap}
-#o_fun{left:142px;top:1399px;width:372px;height:80px;margin:0;font-size:17.3px;line-height:1.15;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-#o_fun span{display:block;overflow-wrap:anywhere;white-space:pre-line;text-indent:12px}
+#o_fh{left:202px;top:1376px;white-space:nowrap}
+#o_fun{left:146px;top:1402px;width:354px;height:72px;margin:0;font-size:17.3px;line-height:1.12;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+#o_fun span{display:block;overflow-wrap:anywhere;white-space:pre-line}
 #o_rib{left:0;top:0;width:640px;height:240px;pointer-events:none}
 #o_rib span{position:absolute;font:700 25.5px/26px Roboto,sans-serif;color:#5a2d16;white-space:pre;transform-origin:50% 21.9px}
 #o_head{left:60px;width:520px;top:256px;text-align:center;font:700 28px/28px Roboto,sans-serif;color:#244a22;white-space:pre-line;text-transform:uppercase}
@@ -218,7 +218,7 @@ function render(){
   if(!shrink($('o_sub'),23,14,0,1))bad.push('tagline');
   if(!shrinkBox($('o_info'),18,11))bad.push('names box');
   if(!fitFrame())bad.push('Where to see / Why it matters');
-  if(!shrinkBox($('o_fun'),17.3,11))bad.push('fun fact');
+  if(!shrinkBox($('o_fun'),17.3,10))bad.push('fun fact');
   $('warn').textContent=bad.length?'Too long to fit: '+bad.join(', ')+'. Please shorten.':'';
 }
 /* photo: cover-fit, then pan + zoom like a profile picture */
