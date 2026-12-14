@@ -162,10 +162,17 @@ const SAMPLE={title:'The Vesak Orchid',sub:'Jewel of the Rain Forest Canopy',com
 const BLANK={title:'',sub:'',common:'',local:'',sci:'',painter:'',img:'',iw:0,ih:0,z:1,px:0,py:0,w:'',y:'',fun:''};
 const KEYS=Object.keys(SAMPLE);
 const SAMPLE_IMG='sample.jpg';
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-let logos=store.get('sc2_logos',{l1:'',l2:''});
-let lib=store.get('sc2_lib',{});
-let cur=Object.assign({},SAMPLE,store.get('sc2_draft',{}));
+/* storage: IndexedDB (holds full-size images), with the old localStorage data read once */
+const mem={};let db=null;
+const idb=new Promise(res=>{try{const r=indexedDB.open('species-cards',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}});
+const store={get(k,d){return k in mem?mem[k]:d},
+  set(k,v){mem[k]=v;if(!db){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){msg('Could not save — browser storage is full.')}return true}
+    try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(JSON.parse(JSON.stringify(v)),k);t.onerror=()=>msg('Could not save — browser storage is full. Export a backup, then delete some.')}catch(e){msg('Could not save.')}return true}};
+async function loadStore(){await idb;for(const k of ['sc2_logos','sc2_lib','sc2_draft']){let v;
+  if(db)v=await new Promise(r=>{try{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+  if(v===undefined){try{const l=localStorage.getItem(k);if(l){v=JSON.parse(l);if(db)store.set(k,v)}}catch(e){}}
+  if(v!==undefined)mem[k]=v}}
+let logos,lib,cur;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tx=(id,v)=>{$(id).textContent=v};
 
@@ -221,9 +228,10 @@ function fit(){const s=$('fit').clientWidth/640;$('scaler').style.transform=`sca
 const ro=new ResizeObserver(fit);ro.observe($('fit'));
 
 $('f').addEventListener('input',e=>{const k=e.target.id;if(e.target.type==='file'||k==='zoom'||!KEYS.includes(k))return;cur[k]=e.target.value;store.set('sc2_draft',cur);render()});
-function readImg(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(file.type==='image/png'?'image/png':'image/jpeg',.92),c.width,c.height)};im.src=r.result};r.readAsDataURL(file)}
-$('imgf').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,1800,(d,w,h)=>{Object.assign(cur,{img:d,iw:w,ih:h,z:1,px:0,py:0});store.set('sc2_draft',cur);render()})});
-['l1','l2'].forEach(k=>$(k+'f').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,500,d=>{logos[k]=d;store.set('sc2_logos',logos);render()})}));
+/* keep the uploaded file exactly as it is: no resizing, no re-compression */
+function readImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>cb(r.result,im.naturalWidth,im.naturalHeight);im.onerror=()=>msg('That file could not be read as an image.');im.src=r.result};r.readAsDataURL(file)}
+$('imgf').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,(d,w,h)=>{Object.assign(cur,{img:d,iw:w,ih:h,z:1,px:0,py:0});store.set('sc2_draft',cur);render()})});
+['l1','l2'].forEach(k=>$(k+'f').addEventListener('change',e=>{const f=e.target.files[0];if(f)readImg(f,(d,w,h)=>{logos[k]=d;logos[k+'w']=Math.max(w,h);store.set('sc2_logos',logos);render()})}));
 $('lreset').onclick=()=>{logos={l1:'',l2:''};store.set('sc2_logos',logos);$('l1f').value='';$('l2f').value='';render()};
 
 const msg=t=>{$('msg').textContent=t};
@@ -239,13 +247,17 @@ $('exp').onclick=()=>save(new Blob([JSON.stringify({logos,lib})],{type:'applicat
 $('imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(d.logos)logos=d.logos;if(d.lib)Object.assign(lib,d.lib);store.set('sc2_logos',logos);store.set('sc2_lib',lib);list();render();msg('Imported.')}catch(err){msg('That file is not a species-cards backup.')}})});
 
 $('dl').onclick=async()=>{const b=$('dl');b.textContent='Making…';b.disabled=true;const sc=$('scaler'),t=sc.style.transform;sc.style.transform='none';
-  try{await document.fonts.ready;const c=await html2canvas($('card'),{scale:3,backgroundColor:'#ffffff',logging:false});
+  try{await document.fonts.ready;const c=await html2canvas($('card'),{scale:outScale(),backgroundColor:'#ffffff',logging:false});
     c.toBlob(bl=>save(bl,((cur.common||cur.title||'species').split('/')[0].replace(/[^\w\- ]+/g,'').trim()||'species')+' card.png'),'image/png')}
   catch(e){msg('Could not make the image: '+e.message)}
   sc.style.transform=t;b.textContent='Download PNG';b.disabled=false};
+/* export scale: high enough that the photo and logos keep their own pixels (3× to 4×; phones cannot make bigger canvases) */
+function outScale(){let s=3;const g=geo();if(g)s=Math.max(s,(+cur.iw)/g.dw);
+  if(logos.l1)s=Math.max(s,(+logos.l1w||0)/68);if(logos.l2)s=Math.max(s,(+logos.l2w||0)/66);return Math.min(4,Math.ceil(s*2)/2)}
 $('pr').onclick=()=>window.print();
 
-fill();list();render();document.fonts.ready.then(render);
+loadStore().then(()=>{logos=store.get('sc2_logos',{l1:'',l2:''});lib=store.get('sc2_lib',{});cur=Object.assign({},SAMPLE,store.get('sc2_draft',{}));
+  fill();list();render();document.fonts.ready.then(render)});
 }
 </script>
 <style>
