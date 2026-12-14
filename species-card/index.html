@@ -205,7 +205,7 @@ function render(){
   const rows=[['Common Name',esc(cur.common)+(cur.local?` <span class="si">(${esc(cur.local)})</span>`:'')],['Scientific Name',cur.sci?'<i>'+esc(cur.sci)+'</i>':''],['Painted by',esc(cur.painter)]].filter(r=>r[1].trim());
   $('o_info').innerHTML='<div class="in">'+rows.map(r=>`<div>▪&nbsp;<b>${r[0]}:</b> ${r[1]}</div>`).join('')+'</div>';
   if(($('o_img').firstChild||{}).dataset?.src!==cur.img)$('o_img').innerHTML=cur.img?`<img alt="" data-src="${esc(cur.img)}" src="${esc(cur.img)}">`:'';placeImg();$('zoom').value=cur.z;
-  const DEFLOGO={l1:'logo-uni-v7.png',l2:'logo-botsoc-v7.png'};
+  const DEFLOGO={l1:'logo-uni-v8.png',l2:'logo-botsoc-v8.png'};
   [['o_l1','l1'],['o_l2','l2']].forEach(([o,k])=>{const src=logos[k]||DEFLOGO[k],e=$(o);if((e.firstChild||{}).dataset?.src!==src)e.innerHTML=`<img alt="" data-src="${esc(src)}" src="${esc(src)}">`});
   const bad=[];
   if(!shrink($('o_title'),40,22,0,1))bad.push('title');
