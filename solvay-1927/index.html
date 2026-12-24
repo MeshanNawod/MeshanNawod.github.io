@@ -1,26 +1,34 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solvay Conference 1927 - Scientists</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,"Times New Roman",serif;background:#0d1830;color:#c9d3e8;text-align:center;padding:10px}
+body{font-family:Roboto,Arial,sans-serif;background:#1c2f57;color:#c9d3e8;text-align:center;padding:10px}
 p{font-size:14px;padding:8px}
 .scroll{overflow-x:auto}
 .photo{position:relative;min-width:900px;max-width:1600px;margin:0 auto}
 .photo img{display:block;width:100%;height:auto}
 .photo a{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);outline:none}
 .photo a.f{border:3px solid transparent;transition:border-color .2s,box-shadow .2s,transform .2s}
-.photo a.f:hover,.photo a.f:focus-visible{border-color:#f2a900;box-shadow:0 0 18px 6px #f2a900aa;transform:translate(-50%,-50%) scale(1.12);z-index:3}
-.photo a.f:hover::after,.photo a.f:focus-visible::after{content:attr(data-n);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#14284b;color:#fff;border:2px solid #f2a900;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:bold}
+.photo a.f:hover,.photo a.f:focus-visible{border-color:#f2a61c;box-shadow:0 0 18px 6px #f2a61caa;transform:translate(-50%,-50%) scale(1.12);z-index:3}
+.photo a.f:hover::after,.photo a.f:focus-visible::after{content:attr(data-n);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#1c2f57;color:#fff;border:2px solid #f2a61c;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:bold}
 .photo a.f.low:hover::after,.photo a.f.low:focus-visible::after{bottom:auto;top:calc(100% + 8px)}
-footer{max-width:1600px;margin:12px auto 0;text-align:left;border-top:3px solid #8c1d18;padding:6px 8px}
-h2{font-size:14px;color:#f2a900;margin:12px 0 6px}
+footer{max-width:1600px;margin:12px auto 0;text-align:left;border-top:10px solid #16bfba;padding:6px 8px}
+h2{font-size:14px;color:#f2a61c;margin:12px 0 6px}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
 footer a{color:#fff;text-decoration:none}
-footer a:hover,footer a:focus-visible{color:#f2a900;text-decoration:underline}
+footer a:hover,footer a:focus-visible{color:#f2a61c;text-decoration:underline}
 small{display:block;margin-top:10px;font-size:12px}
+h2,.title,.photo a.f::after{font-family:Cambria,Caladea,Georgia,serif}
+.title{font-size:clamp(20px,3vw,30px);color:#fff;padding:6px 8px 0}
+footer h2{font-size:17px}
+.bar{height:10px;max-width:1600px;margin:0 auto;background:linear-gradient(90deg,#f2a61c 50%,#16bfba 50%)}
 </style></head><body>
+<h1 class="title">The 29 Scientists</h1>
 <p>Click a face to read about the scientist</p>
+<div class="bar"></div>
 <div class="scroll"><div class="photo">
 <img src="group.jpg" alt="The 29 participants of the 1927 Solvay Conference, numbered">
 <a href="https://sites.google.com/view/solvay-1927/1-auguste-piccard" target="_blank" rel="noopener" style="left:17.40%;top:8.75%;width:3.70%" class="f low" data-n="1. Auguste Piccard" aria-label="1. Auguste Piccard"></a>
