@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solvay 1927 scientists</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Roboto,Arial,sans-serif;background:transparent;overflow:hidden}
+#st{position:relative;height:calc(100vh - 84px)}
+.c{position:absolute;left:50%;top:50%;border-radius:4%;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:all .7s ease;cursor:pointer;opacity:0;pointer-events:none}
+.ar{position:absolute;top:50%;z-index:20;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#1c2f57;color:#fff;font-size:22px;cursor:pointer}
+#p{left:8px}#n{right:8px}
+#bar{height:84px;display:flex;align-items:center;justify-content:center}
+#go{display:inline-block;background:#1c2f57;color:#fff;text-decoration:none;font-weight:600;font-size:clamp(14px,4vw,19px);padding:15px 34px;border-radius:40px;border-bottom:4px solid #f2a61c;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s,background .2s}
+#go:hover{transform:translateY(-3px);background:#14428c}
+</style></head><body>
+<div id="st"><button class="ar" id="p" aria-label="Previous">&#8249;</button><button class="ar" id="n" aria-label="Next">&#8250;</button></div>
+<div id="bar"><a id="go" target="_blank" rel="noopener"></a></div>
+<script>
+const D=[["Auguste Piccard", "https://sites.google.com/view/solvay-1927/1-auguste-piccard"], ["Émile Henriot", "https://sites.google.com/view/solvay-1927/2-emile-henriot"], ["Paul Ehrenfest", "https://sites.google.com/view/solvay-1927/3-paul-ehrenfest"], ["Édouard Herzen", "https://sites.google.com/view/solvay-1927/4-edouard-herzen"], ["Théophile de Donder", "https://sites.google.com/view/solvay-1927/5-theophile-de-donder"], ["Erwin Schrödinger", "https://sites.google.com/view/solvay-1927/6-erwin-schrodinger"], ["Jules-Émile Verschaffelt", "https://sites.google.com/view/solvay-1927/7-jules-emile-verschaffelt"], ["Wolfgang Pauli", "https://sites.google.com/view/solvay-1927/8-wolfgang-pauli"], ["Werner Heisenberg", "https://sites.google.com/view/solvay-1927/9-werner-heisenberg"], ["Ralph Howard Fowler", "https://sites.google.com/view/solvay-1927/10-ralph-howard-fowler"], ["Léon Brillouin", "https://sites.google.com/view/solvay-1927/11-leon-brillouin"], ["Peter Debye", "https://sites.google.com/view/solvay-1927/12-peter-debye"], ["Martin Knudsen", "https://sites.google.com/view/solvay-1927/13-martin-knudsen"], ["William Lawrence Bragg", "https://sites.google.com/view/solvay-1927/14-william-lawrence-bragg"], ["Hendrik Anthony Kramers", "https://sites.google.com/view/solvay-1927/15-hendrik-anthony-kramers"], ["Paul Adrien Maurice Dirac", "https://sites.google.com/view/solvay-1927/16-paul-adrien-maurice-dirac"], ["Arthur Holly Compton", "https://sites.google.com/view/solvay-1927/17-arthur-holly-compton"], ["Louis de Broglie", "https://sites.google.com/view/solvay-1927/18-louis-de-broglie"], ["Max Born", "https://sites.google.com/view/solvay-1927/19-max-born"], ["Niels Bohr", "https://sites.google.com/view/solvay-1927/20-niels-bohr"], ["Irving Langmuir", "https://sites.google.com/view/solvay-1927/21-irving-langmuir"], ["Max Planck", "https://sites.google.com/view/solvay-1927/22-max-planck"], ["Marie Skłodowska Curie", "https://sites.google.com/view/solvay-1927/23-marie-sklodowska-curie"], ["Hendrik Antoon Lorentz", "https://sites.google.com/view/solvay-1927/24-hendrik-antoon-lorentz"], ["Albert Einstein", "https://sites.google.com/view/solvay-1927/25-albert-einstein"], ["Paul Langevin", "https://sites.google.com/view/solvay-1927/26-paul-langevin"], ["Charles-Eugène Guye", "https://sites.google.com/view/solvay-1927/27-charles-eugene-guye"], ["Charles Thomson Rees Wilson", "https://sites.google.com/view/solvay-1927/28-charles-thomson-rees-wilson"], ["Owen Willans Richardson", "https://sites.google.com/view/solvay-1927/29-owen-willans-richardson"]],N=D.length,st=document.getElementById('st'),go=document.getElementById('go');
+let k=0,hold=false;
+const C=D.map((d,i)=>{const m=new Image();m.src='cards/'+String(i+1).padStart(2,'0')+'.webp';m.alt=d[0];m.className='c';st.appendChild(m);
+ m.onclick=()=>{if(i===k)window.open(d[1],'_blank','noopener');else{k=i;draw()}};return m});
+function draw(){const H=st.clientHeight,W=st.clientWidth,h=Math.min(H*.94,W*.62*1.25),w=h*.8,step=Math.min(w*.62,(W-w*.7)/4);
+ C.forEach((m,i)=>{let o=(i-k+N)%N;if(o>N/2)o-=N;const a=Math.abs(o),sc=[1,.84,.69][a]||.55;
+  m.style.width=w+'px';m.style.height=h+'px';m.style.zIndex=10-a;m.style.opacity=a>2?0:1;m.style.pointerEvents=a>2?'none':'auto';
+  m.style.transform=`translate(-50%,-50%) translateX(${Math.max(-3,Math.min(3,o))*step}px) scale(${sc})`});
+ go.textContent='Explore '+D[k][0]+' \u2192';go.href=D[k][1]}
+const move=d=>{k=(k+d+N)%N;draw()};
+document.getElementById('p').onclick=()=>move(-1);document.getElementById('n').onclick=()=>move(1);
+document.body.onmouseenter=()=>hold=true;document.body.onmouseleave=()=>hold=false;
+setInterval(()=>{if(!hold)move(1)},3500);addEventListener('resize',draw);draw();
+</script></body></html>
