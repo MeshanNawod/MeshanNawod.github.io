@@ -1,15 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solvay 1927 scientists</title>
 <style>
 *{box-sizing:border-box}html{overflow:hidden}body{margin:0;font-family:Roboto,Arial,sans-serif;background:transparent;overflow:hidden}
-#top{height:62px;display:flex;align-items:center;justify-content:center;position:relative;z-index:30;padding:0 12px}
-#sw{position:relative;width:min(420px,100%)}
-#q{width:100%;font:16px Roboto,Arial,sans-serif;padding:11px 18px;border:2px solid #1c2f57;border-radius:40px;outline:0;color:#1c2f57;background:#fff}
-#q:focus{border-color:#f2a61c}
-#r{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-height:min(260px,55vh);overflow:auto;display:none}
-#r button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 18px;font:15px Roboto,Arial,sans-serif;color:#1c2f57;cursor:pointer}
-#r button.on,#r button:hover{background:#e8eefb}
-#r div{padding:11px 18px;font-size:14px;color:#667}
-#st{position:relative;height:calc(100vh - 146px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#st{position:relative;height:calc(100vh - 84px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .c{position:absolute;left:50%;top:50%;border-radius:4%;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.22,.8,.24,1),opacity .8s ease;will-change:transform,opacity;-webkit-user-drag:none;cursor:pointer;opacity:0;pointer-events:none}
 .ar{position:absolute;top:50%;z-index:20;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:#1c2f57;color:#fff;font-size:22px;cursor:pointer}
 #p{left:8px}#n{right:8px}
@@ -19,7 +11,6 @@
 #go{display:inline-block;background:#1c2f57;color:#fff;text-decoration:none;font-weight:600;font-size:clamp(14px,4vw,19px);padding:15px 34px;border-radius:40px;border-bottom:4px solid #f2a61c;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .2s,background .2s}
 #go:hover{transform:translateY(-3px);background:#14428c}
 </style></head><body>
-<div id="top"><div id="sw"><input id="q" type="search" placeholder="Search a scientist..." aria-label="Search a scientist" autocomplete="off"><div id="r"></div></div></div>
 <div id="st"><button class="ar" id="p" aria-label="Previous">&#8249;</button><button class="ar" id="n" aria-label="Next">&#8250;</button></div>
 <div id="bar"><a id="go" target="_blank" rel="noopener"></a></div>
 <script>
@@ -42,18 +33,6 @@ st.addEventListener('pointerdown',e=>{x0=e.clientX;swiped=false;touch()});
 st.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40){swiped=true;move(d<0?1:-1)}});
 st.addEventListener('pointercancel',()=>x0=null);
 st.addEventListener('click',e=>{if(swiped&&e.target.classList.contains('c')){e.stopPropagation();swiped=false}},true);
-const q=$('q'),r=$('r'),norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').toLowerCase();
-let hits=[],sel=0;
-function pick(i){k=i;touch();draw();q.value=D[i][0];r.style.display='none';q.blur()}
-function list(){const t=norm(q.value.trim());r.innerHTML='';
- hits=D.map((d,i)=>i).filter(i=>!t||norm(D[i][0]).includes(t));sel=Math.min(sel,Math.max(0,hits.length-1));
- if(!hits.length){r.innerHTML='<div>No scientist found</div>'}
- hits.forEach((i,j)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+D[i][0];if(j===sel)b.className='on';
-  b.onpointerdown=e=>e.preventDefault();b.onclick=()=>pick(i);r.appendChild(b)});
- r.style.display='block';const o=r.querySelector('.on');if(o)o.scrollIntoView({block:'nearest'})}
-q.onfocus=()=>{q.select();sel=0;list()};q.oninput=()=>{sel=0;list()};q.onblur=()=>r.style.display='none';
-q.onkeydown=e=>{if(e.key==='ArrowDown'){sel++;list();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);list();e.preventDefault()}
- else if(e.key==='Enter'&&hits.length){pick(hits[sel])}else if(e.key==='Escape'){q.blur()}};
-setInterval(()=>{if(!hold&&Date.now()>quiet&&document.activeElement!==q&&!document.hidden)move(1)},3500);
+setInterval(()=>{if(!hold&&Date.now()>quiet&&!document.hidden)move(1)},3500);
 addEventListener('resize',draw);draw();
 </script></body></html>
