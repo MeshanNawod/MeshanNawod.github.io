@@ -182,6 +182,11 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
 .istats svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .istats .v svg{color:var(--accent)}.istats .h svg{color:#e0455e;fill:currentColor}.istats .c svg{color:var(--accent2)}.istats .f{color:var(--warm)}.istats .f svg{fill:currentColor}
 .inote{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
+.tch{margin:34px 0 6px;scroll-margin-top:84px}
+.tcl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 28px}
+.tcl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tcl a{color:var(--fg);text-decoration:none}.tcl a:hover{color:var(--accent);text-decoration:underline}
+.tc{white-space:nowrap;font-size:.85rem;font-weight:600;color:var(--accent2)}
 </style>
 </head>
 <body>
@@ -450,14 +455,35 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
       <div class="istats" data-ible="EJ0NPU0MWPDB92Q" hidden></div>
       <div class="meta"><span>Instructables</span><span>ESP32</span><span>IoT</span></div>
     </a>
-    <a class="card" href="https://www.tinkercad.com/users/9rVPrjLnO3k-meshan" target="_blank" rel="noopener">
+    <a class="card" href="#tinkercad">
       <img class="thumb" src="assets/img/8bit/and-gate.jpg" alt="" loading="lazy">
-      <h3>Tinkercad circuit library <small>↗</small></h3>
+      <h3>Tinkercad circuit library <small>↓</small></h3>
       <p>Interactive simulations of the transistor gates, the 555 clock module and related circuits.</p>
+      <div class="istats" id="tcSum" hidden></div>
       <div class="meta"><span>Tinkercad</span><span>Simulations</span></div>
     </a>
   </div>
   <p class="inote" id="ibleNote" hidden></p>
+  <h3 id="tinkercad" class="tch">Tinkercad circuits</h3>
+  <p class="sub" style="margin:0 0 14px">Open any circuit to run its simulation or copy it into your own Tinkercad account.</p>
+  <ul class="tcl">
+    <li><a href="https://www.tinkercad.com/things/0ctcGE4qY8A-transistor-as-a-switch-npn" target="_blank" rel="noopener">Transistor as a switch (NPN)</a><span class="tc" data-tc="0ctcGE4qY8A"></span></li>
+    <li><a href="https://www.tinkercad.com/things/dD5WGZYuDWc-transistor-as-a-switch-pnp" target="_blank" rel="noopener">Transistor as a switch (PNP)</a><span class="tc" data-tc="dD5WGZYuDWc"></span></li>
+    <li><a href="https://www.tinkercad.com/things/eTXunZwxFsw-invert-circuit-not" target="_blank" rel="noopener">NOT gate (inverter)</a><span class="tc" data-tc="eTXunZwxFsw"></span></li>
+    <li><a href="https://www.tinkercad.com/things/jroskZNfuRy-and-gate" target="_blank" rel="noopener">AND gate</a><span class="tc" data-tc="jroskZNfuRy"></span></li>
+    <li><a href="https://www.tinkercad.com/things/2Wtb5E3zbk0-or-gate" target="_blank" rel="noopener">OR gate</a><span class="tc" data-tc="2Wtb5E3zbk0"></span></li>
+    <li><a href="https://www.tinkercad.com/things/l30rW27OBnZ-astable-555-timer-8-bit-computer-clock-part-1-a" target="_blank" rel="noopener">Astable 555 clock, part 1A</a><span class="tc" data-tc="l30rW27OBnZ"></span></li>
+    <li><a href="https://www.tinkercad.com/things/5Rx0vSOaq2a-astable-555-timer-8-bit-computer-clock-part-1b-" target="_blank" rel="noopener">Astable 555 clock, part 1B</a><span class="tc" data-tc="5Rx0vSOaq2a"></span></li>
+    <li><a href="https://www.tinkercad.com/things/hLZbnoHB4L6-monostable-555-timer-8-bit-computer-clock-part-2a" target="_blank" rel="noopener">Monostable 555 clock, part 2A</a><span class="tc" data-tc="hLZbnoHB4L6"></span></li>
+    <li><a href="https://www.tinkercad.com/things/8pzGGpFieEt-bistable-555-timer-8-bit-computer-clock-part-3b" target="_blank" rel="noopener">Bistable 555 clock, version 1</a><span class="tc" data-tc="8pzGGpFieEt"></span></li>
+    <li><a href="https://www.tinkercad.com/things/2x38PAtikeI-bistable-555-timer-8-bit-computer-clock-part-3b" target="_blank" rel="noopener">Bistable 555 clock, version 2</a><span class="tc" data-tc="2x38PAtikeI"></span></li>
+    <li><a href="https://www.tinkercad.com/things/8nKWwN5A36f-monostable-555-timer-8-bit-computer-clock-part-3c" target="_blank" rel="noopener">Monostable 555 clock, part 3C</a><span class="tc" data-tc="8nKWwN5A36f"></span></li>
+    <li><a href="https://www.tinkercad.com/things/6YHy5r96IyL-clock-logic-8-bit-computer-clock-part-4a" target="_blank" rel="noopener">Clock logic, part 4A</a><span class="tc" data-tc="6YHy5r96IyL"></span></li>
+    <li><a href="https://www.tinkercad.com/things/fUjNy2ECA7h-sr-latch-with-enable" target="_blank" rel="noopener">SR latch with enable</a><span class="tc" data-tc="fUjNy2ECA7h"></span></li>
+    <li><a href="https://www.tinkercad.com/things/10lc4ZNGznR-d-latch" target="_blank" rel="noopener">D latch</a><span class="tc" data-tc="10lc4ZNGznR"></span></li>
+    <li><a href="https://www.tinkercad.com/things/kraeWrp3rOy-d-flip-flop" target="_blank" rel="noopener">D flip-flop</a><span class="tc" data-tc="kraeWrp3rOy"></span></li>
+  </ul>
+  <p class="inote" id="tcNote" hidden></p>
   <div class="btns" style="margin-top:20px">
     <a class="btn" href="https://www.instructables.com/member/meshan_nawod" target="_blank" rel="noopener">All Instructables ↗</a>
     <a class="btn" href="https://www.tinkercad.com/users/9rVPrjLnO3k-meshan" target="_blank" rel="noopener">Tinkercad profile ↗</a>
@@ -711,6 +737,19 @@ document.getElementById('highlights').innerHTML=H.map(([n,title,d,t,demo,img])=>
   const live=()=>Promise.all(els.map(el=>fetch('https://www.instructables.com/json-api/getIbleStats?id='+el.dataset.ible).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Number.isFinite(d.views))throw 0;data[el.dataset.ible]={...data[el.dataset.ible],...d};draw(el)}))).then(()=>say('Statistics are live from Instructables.'));
   fetch('assets/data/instructables.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{Object.assign(data,j.guides);els.forEach(draw);
     say('Instructables statistics, last updated '+new Date(j.updated).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.')}).catch(()=>{}).then(live).then(()=>setInterval(()=>{if(!document.hidden)live().catch(()=>{})},60000)).catch(()=>{});
+})();
+
+// Tinkercad circuits: saved copy and reaction counts first, then live ones where the browser allows it
+(()=>{
+  const els=[...document.querySelectorAll('[data-tc]')],sum=document.getElementById('tcSum'),note=document.getElementById('tcNote'),data={};
+  const n=(v,w)=>v+' '+(v===1?w:w==='copy'?'copies':w+'s');
+  const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const draw=()=>{let c=0,l=0;els.forEach(e=>{const d=data[e.dataset.tc];if(!d)return;c+=d.copies;l+=d.likes;
+      e.textContent=[d.copies?n(d.copies,'copy'):'',d.likes?n(d.likes,'reaction'):''].filter(Boolean).join(' · ')});
+    sum.innerHTML=`<span class="v">${svg('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.500 6H14v12h1.500M14 12H6v3"/>')}${n(els.length,'circuit')}</span><span class="c" title="Times copied by Tinkercad users">${svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>')}${n(c,'copy')}</span><span class="h">${svg('<path d="M12 20s-8-4.900-8-10.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.400C20 15.100 12 20 12 20z"/>')}${n(l,'reaction')}</span>`;sum.hidden=false};
+  const live=()=>Promise.allSettled(els.map(e=>fetch('https://api-reader.tinkercad.com/designs/detail/'+e.dataset.tc).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Number.isFinite(+d.copy_count))throw 0;data[e.dataset.tc]={copies:+d.copy_count,likes:+d.number_likes||0}}))).then(r=>{if(r.some(x=>x.status==='fulfilled')){draw();note.textContent='Copy counts are live from Tinkercad.';note.hidden=false}});
+  fetch('assets/data/tinkercad.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{Object.assign(data,j.circuits);draw();note.textContent='Copy counts last updated '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'.';note.hidden=false}).catch(()=>{}).then(()=>{
+    new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();live()}},{rootMargin:'600px'}).observe(document.getElementById('instructables'))});
 })();
 
 // live repos
