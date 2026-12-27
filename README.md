@@ -1,6 +1,6 @@
 # meshannawod.github.io
 
-The personal portfolio of **Meshan Nawod**, a Physics undergraduate at the University of Peradeniya.
+The personal portfolio of **Meshan Nawod**, an undergraduate in Physics, Mathematics and Computer Science at the University of Peradeniya.
 
 **Live site:** https://meshannawod.github.io
 
