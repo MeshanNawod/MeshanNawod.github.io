@@ -658,7 +658,7 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
 </section>
 </main>
 
-<footer>© <span id="yr">2026</span> Meshan Nawod · Hosted on GitHub Pages</footer>
+<footer>© <span id="yr">2026</span> Meshan Nawod · Hosted on GitHub Pages<span id="visits" hidden></span></footer>
 
 <dialog id="lightbox"><button aria-label="Close">✕</button><img alt=""><p></p></dialog>
 
@@ -739,7 +739,7 @@ document.getElementById('highlights').innerHTML=H.map(([n,title,d,t,demo,img])=>
     say('Instructables statistics, last updated '+new Date(j.updated).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.')}).catch(()=>{}).then(live).then(()=>setInterval(()=>{if(!document.hidden)live().catch(()=>{})},60000)).catch(()=>{});
 })();
 
-// Tinkercad circuits: saved copy and reaction counts first, then live ones where the browser allows it
+// Tinkercad circuits: saved copy and reaction counts from assets/data/tinkercad.json
 (()=>{
   const els=[...document.querySelectorAll('[data-tc]')],sum=document.getElementById('tcSum'),note=document.getElementById('tcNote'),data={};
   const n=(v,w)=>v+' '+(v===1?w:w==='copy'?'copies':w+'s');
@@ -747,9 +747,17 @@ document.getElementById('highlights').innerHTML=H.map(([n,title,d,t,demo,img])=>
   const draw=()=>{let c=0,l=0;els.forEach(e=>{const d=data[e.dataset.tc];if(!d)return;c+=d.copies;l+=d.likes;
       e.textContent=[d.copies?n(d.copies,'copy'):'',d.likes?n(d.likes,'reaction'):''].filter(Boolean).join(' · ')});
     sum.innerHTML=`<span class="v">${svg('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.500 6H14v12h1.500M14 12H6v3"/>')}${n(els.length,'circuit')}</span><span class="c" title="Times copied by Tinkercad users">${svg('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>')}${n(c,'copy')}</span><span class="h">${svg('<path d="M12 20s-8-4.900-8-10.600A4.400 4.400 0 0 1 12 7a4.400 4.400 0 0 1 8 2.400C20 15.100 12 20 12 20z"/>')}${n(l,'reaction')}</span>`;sum.hidden=false};
-  const live=()=>Promise.allSettled(els.map(e=>fetch('https://api-reader.tinkercad.com/designs/detail/'+e.dataset.tc).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Number.isFinite(+d.copy_count))throw 0;data[e.dataset.tc]={copies:+d.copy_count,likes:+d.number_likes||0}}))).then(r=>{if(r.some(x=>x.status==='fulfilled')){draw();note.textContent='Copy counts are live from Tinkercad.';note.hidden=false}});
-  fetch('assets/data/tinkercad.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{Object.assign(data,j.circuits);draw();note.textContent='Copy counts last updated '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'.';note.hidden=false}).catch(()=>{}).then(()=>{
-    new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();live()}},{rootMargin:'600px'}).observe(document.getElementById('instructables'))});
+  fetch('assets/data/tinkercad.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{Object.assign(data,j.circuits);draw();note.textContent='Copy counts last updated '+new Date(j.updated).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'.';note.hidden=false}).catch(()=>{});
+})();
+
+// Visit counter (Abacus, abacus.jasoncameron.dev): one count per browser session, only on the published site
+(()=>{
+  if(location.hostname!=='meshannawod.github.io')return;
+  let seen=false;try{seen=!!sessionStorage.getItem('counted')}catch{}
+  fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/meshannawod.github.io/portfolio').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(!Number.isFinite(d.value))throw 0;
+    try{sessionStorage.setItem('counted','1')}catch{}
+    const v=document.getElementById('visits');v.textContent=' · '+d.value.toLocaleString('en')+(d.value===1?' visit':' visits')+' since 27 Dec 2026';v.hidden=false}).catch(()=>{});
 })();
 
 // live repos
