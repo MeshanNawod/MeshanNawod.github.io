@@ -176,6 +176,12 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.istats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:.92rem;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.istats[hidden]{display:none}
+.istats span{display:inline-flex;align-items:center;gap:6px}
+.istats svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.istats .v svg{color:var(--accent)}.istats .h svg{color:#e0455e;fill:currentColor}.istats .c svg{color:var(--accent2)}.istats .f{color:var(--warm)}.istats .f svg{fill:currentColor}
+.inote{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -434,12 +440,14 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
       <img class="thumb" src="assets/img/8bit/clock-555.jpg" alt="" loading="lazy">
       <h3>Build an 8-Bit Computer From Transistors <small>↗</small></h3>
       <p>A series that starts with a single transistor switch and works up to a full 8-bit computer.</p>
+      <div class="istats" data-ible="E93YCHEMX5EZ9DQ" hidden></div>
       <div class="meta"><span>Instructables</span><span>Electronics</span><span>Tinkercad</span></div>
     </a>
     <a class="card" href="https://www.instructables.com/Sentinel-Swarm-Smart-Attendance-System-With-ESP32-/" target="_blank" rel="noopener">
       <img class="thumb" src="assets/img/projects/sentinel-device.jpg" alt="" loading="lazy">
       <h3>Sentinel Swarm: Smart Attendance With ESP32 <small>↗</small></h3>
       <p>Construction of the multi-modal attendance node and its integration with the dashboard.</p>
+      <div class="istats" data-ible="EJ0NPU0MWPDB92Q" hidden></div>
       <div class="meta"><span>Instructables</span><span>ESP32</span><span>IoT</span></div>
     </a>
     <a class="card" href="https://www.tinkercad.com/users/9rVPrjLnO3k-meshan" target="_blank" rel="noopener">
@@ -449,6 +457,7 @@ dialog button{position:fixed;top:16px;right:16px;background:#fff;color:#000;bord
       <div class="meta"><span>Tinkercad</span><span>Simulations</span></div>
     </a>
   </div>
+  <p class="inote" id="ibleNote" hidden></p>
   <div class="btns" style="margin-top:20px">
     <a class="btn" href="https://www.instructables.com/member/meshan_nawod" target="_blank" rel="noopener">All Instructables ↗</a>
     <a class="btn" href="https://www.tinkercad.com/users/9rVPrjLnO3k-meshan" target="_blank" rel="noopener">Tinkercad profile ↗</a>
@@ -689,6 +698,20 @@ const H=[
  ['PAAUP-embed-codes','PAA.UP Embed Codes','Responsive HTML components for the Physics Alumni Association website on Google Sites.',['HTML','CSS','Google Sites'],'https://meshannawod.github.io/PAAUP-embed-codes/']
 ];
 document.getElementById('highlights').innerHTML=H.map(([n,title,d,t,demo,img])=>`<div class="card">${img?`<img class="thumb" src="assets/img/projects/${img}" alt="" loading="lazy">`:''}<h3><a href="https://github.com/MeshanNawod/${n}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${title}</a> <small><a href="https://github.com/MeshanNawod/${n}" target="_blank" rel="noopener" style="color:inherit">source ↗</a>${demo?` · <a href="${demo}" target="_blank" rel="noopener" style="color:var(--accent,inherit)">live site ↗</a>`:''}</small></h3><p>${d}</p><div class="meta">${t.map(s=>`<span>${s}</span>`).join('')}</div></div>`).join('');
+
+// Instructables statistics: saved numbers first, then live ones where the browser allows it
+(()=>{
+  const ic={v:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',h:'<path d="M12 20s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.4C20 15.100 12 20 12 20z"/>',c:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',f:'<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>'};
+  const one=(k,t,n)=>`<span class="${k}" title="${t}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>${n}</span>`;
+  const num=(n,w)=>`${Number(n).toLocaleString('en')} ${w}${Number(n)===1?'':'s'}`;
+  const els=[...document.querySelectorAll('[data-ible]')],note=document.getElementById('ibleNote'),data={};
+  const draw=el=>{const d=data[el.dataset.ible];if(!d)return;
+    el.innerHTML=one('v','Views on Instructables',num(d.views,'view'))+one('h','Favourites on Instructables',num(d.favorites,'favourite'))+one('c','Comments on Instructables',num(d.comments,'comment'))+(d.featured?one('f','Featured by Instructables','Featured'):'');el.hidden=false};
+  const say=t=>{note.textContent=t;note.hidden=false};
+  const live=()=>Promise.all(els.map(el=>fetch('https://www.instructables.com/json-api/getIbleStats?id='+el.dataset.ible).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Number.isFinite(d.views))throw 0;data[el.dataset.ible]={...data[el.dataset.ible],...d};draw(el)}))).then(()=>say('Statistics are live from Instructables.'));
+  fetch('assets/data/instructables.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{Object.assign(data,j.guides);els.forEach(draw);
+    say('Instructables statistics, last updated '+new Date(j.updated).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.')}).catch(()=>{}).then(live).then(()=>setInterval(()=>{if(!document.hidden)live().catch(()=>{})},60000)).catch(()=>{});
+})();
 
 // live repos
 const colors={Python:'#3572A5',HTML:'#e34c26',PHP:'#4F5D95',Shell:'#89e051',JavaScript:'#f1e05a',Makefile:'#427819',CSS:'#563d7c'};
